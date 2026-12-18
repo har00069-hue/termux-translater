@@ -1,0 +1,36 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.har00069.termuxtranslator"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.har00069.termuxtranslator"
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    sourceSets {
+        main.assets.srcDir(layout.buildDirectory.dir("generated/translator-assets"))
+    }
+}
+
+tasks.register("copyTranslatorPage", Copy) {
+    from(rootProject.file("index.html"))
+    into(layout.buildDirectory.dir("generated/translator-assets"))
+}
+
+tasks.named("preBuild").configure {
+    dependsOn("copyTranslatorPage")
+}
