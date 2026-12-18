@@ -346,6 +346,13 @@
 
       .count { color: var(--muted); font-size: 12px; }
 
+      [hidden] { display: none !important; }
+      .ai-box { display: grid; gap: 6px; margin-bottom: 14px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; }
+      .ai-box label.inline { display: flex; align-items: center; gap: 7px; margin: 0; }
+      .ai-box label.inline input { width: 16px; height: 16px; accent-color: var(--accent); }
+      .ai-box input[type="password"] { padding: 8px 10px; font: 12px var(--mono); }
+      .hint { margin: 0; color: var(--muted); font-size: 12px; }
+
       @media (max-width: 520px) {
         .wrap { padding: 10px; }
         header { align-items: flex-start; }
@@ -384,15 +391,26 @@
             <button class="chip" type="button" data-example="Start a Python web server on port 8080">Web server</button>
             <button class="chip" type="button" data-example="Start SSH server">SSH server</button>
             <button class="chip" type="button" data-example="Enable storage access">Storage access</button>
+            <button class="chip" type="button" data-example="Back up ~/projects to ~/storage/shared/Backups">Backup folder</button>
+            <button class="chip" type="button" data-example="Show battery status and send a notification">Battery + notify</button>
           </div>
 
           <div class="options-row">
             <label><input id="comments" type="checkbox" checked /> Add comments</label>
             <label><input id="safety" type="checkbox" checked /> Add safety checks</label>
+            <label><input id="use-ai" type="checkbox" /> AI mode (Claude)</label>
+          </div>
+
+          <div class="ai-box" id="ai-box" hidden>
+            <label for="api-key">Anthropic API key</label>
+            <input id="api-key" type="password" autocomplete="off" placeholder="sk-ant-..." />
+            <label class="inline"><input id="remember-key" type="checkbox" /> Remember on this device</label>
+            <p class="hint">AI mode sends your request (and the current script when refining) to Anthropic. Without it, everything stays offline.</p>
           </div>
 
           <div class="submit-row">
             <button class="primary" id="translate" type="button">Translate to script</button>
+            <button id="refine" type="button" hidden>Refine</button>
             <button id="clear" type="button" aria-label="Clear input">Clear</button>
           </div>
           <div class="error-banner" id="error" role="alert"></div>
@@ -444,97 +462,148 @@
 
       let generatedScript = "";
 
-      const packageAliases = {
-        python: "python", python3: "python", pip: "python-pip",
-        git: "git", vim: "vim", nano: "nano", curl: "curl",
-        wget: "wget", node: "nodejs", nodejs: "nodejs", npm: "nodejs",
-        nginx: "nginx", openssh: "openssh", ssh: "openssh",
-        zip: "zip", unzip: "unzip", ffmpeg: "ffmpeg", proot: "proot",
-        tmux: "tmux", neovim: "neovim", fish: "fish", zsh: "zsh"
+      const PKG = {
+        python: "python", python3: "python", pip: "python", git: "git", vim: "vim", nano: "nano", curl: "curl",
+        wget: "wget", node: "nodejs", nodejs: "nodejs", npm: "nodejs", nginx: "nginx", openssh: "openssh", ssh: "openssh",
+        zip: "zip", unzip: "unzip", ffmpeg: "ffmpeg", proot: "proot", tmux: "tmux", neovim: "neovim", fish: "fish",
+        zsh: "zsh", golang: "golang", go: "golang", rust: "rust", clang: "clang", gcc: "clang", make: "make",
+        cmake: "cmake", htop: "htop", neofetch: "neofetch", tree: "tree", jq: "jq", ripgrep: "ripgrep", rg: "ripgrep",
+        fd: "fd", rsync: "rsync", php: "php", ruby: "ruby", java: "openjdk-17", openjdk: "openjdk-17", sqlite: "sqlite",
+        mariadb: "mariadb", postgresql: "postgresql", redis: "redis", tor: "tor", nmap: "nmap", imagemagick: "imagemagick",
+        "yt-dlp": "yt-dlp", ytdlp: "yt-dlp", cronie: "cronie", bc: "bc", ncdu: "ncdu", lua: "lua54", perl: "perl", sox: "sox"
       };
+      const AMBIG = new Set(["go", "make", "fd", "tor", "bc", "java", "rust", "lua", "perl", "pip"]);
+      const SKIP = new Set(["and", "also", "plus", "the", "a", "an", "some", "my"]);
+      const STOP = new Set("then so to on in for with from at me it that this is are please now start run serve launch create make clone download set enable open use update upgrade packages package termux pkg need want should script setup get add".split(" "));
+      const BLOCK = /^\s*(if|then|else|elif|fi|for|while|until|do|done|case|esac|function)\b|^\s*[})]|\{\s*$|<<|\\$/;
 
       function shellQuote(value) {
         return `'${String(value).replace(/'/g, `'\"'\"'`)}'`;
       }
 
       function normalize(text) {
-        return text.toLowerCase().replace(/[^a-z0-9\s.-]/g, " ").replace(/\s+/g, " ").trim();
+        return text.toLowerCase().replace(/[^a-z0-9\s._-]/g, " ").replace(/\s+/g, " ").trim();
       }
 
-      function unique(items) {
-        return [...new Set(items)];
+      function takeAfter(t, re) {
+        const m = re.exec(t);
+        if (!m) return [];
+        const out = [];
+        for (const w of t.slice(m.index + m[0].length).trim().split(" ")) {
+          if (SKIP.has(w)) continue;
+          if (STOP.has(w)) break;
+          if (/^[a-z0-9][a-z0-9._-]*$/.test(w) && w.length > 1 && !/^\d+$/.test(w)) out.push(w);
+        }
+        return out;
       }
 
-      function detectPackages(text) {
-        const found = [];
-        for (const [word, packageName] of Object.entries(packageAliases)) {
-          if (new RegExp(`(^|\\s)${word}(\\s|$)`).test(text)) found.push(packageName);
+      function localTranslate(raw, o) {
+        const t = normalize(raw);
+        if (!t) throw new Error("Describe the task you want to automate.");
+        if (/\brm\s+-\w*r\w*\s+\/|\b(delete|erase|wipe|remove)\s+(everything|all (files|data))\b|\b(format|wipe)\s+(the\s+)?(phone|device|storage|sd ?card)\b|\bdd\s+if=|:\(\)\s*\{/i.test(raw)) {
+          throw new Error("That looks destructive, so I won't script it. Name the specific folder or file instead.");
         }
-        return unique(found);
-      }
+        const pkgs = new Set(), pre = [], main = [], last = [], unknown = [], notes = [];
+        const add = (c, cmd) => main.push([c, cmd]);
+        const has = re => re.test(t);
+        const pth = v => v.startsWith("~") ? `"$HOME${v.slice(1)}"` : shellQuote(v);
+        const needStorage = () => { if (!main.some(x => x[1] === "termux-setup-storage")) add("Request access to shared storage", "termux-setup-storage"); };
+        const inst = has(/\b(install|setup|set up|need|using|with)\b/);
 
-      function makeHeader(comment) {
-        return comment ? "#!/data/data/com.termux/files/usr/bin/bash\nset -e\n\n" : "#!/data/data/com.termux/files/usr/bin/bash\n";
-      }
-
-      function translate(text) {
-        const normalized = normalize(text);
-        if (!normalized) throw new Error("Describe the task you want to automate.");
-
-        const wantComments = commentsInput.checked;
-        const wantSafety = safetyInput.checked;
-        const packages = detectPackages(normalized);
-        const lines = [makeHeader(wantComments).trimEnd()];
-
-        if (wantSafety) {
-          lines.push('command -v pkg >/dev/null 2>&1 || { echo "This script must run in Termux."; exit 1; }');
+        for (const [w, p] of Object.entries(PKG)) {
+          if ((!AMBIG.has(w) || inst) && new RegExp(`(^| )${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}( |$)`).test(t)) pkgs.add(p);
         }
+        if (has(/\btermux api\b/)) pkgs.add("termux-api");
+        for (const w of takeAfter(t, /(?<!pip3? )\binstall\b/)) PKG[w] ? pkgs.add(PKG[w]) : unknown.push(w);
 
-        if (/\b(update|refresh)\b/.test(normalized) && /\b(package|packages|termux|system)\b/.test(normalized)) {
-          if (wantComments) lines.push("\n# Refresh package indexes and upgrade installed packages");
-          lines.push("pkg update -y && pkg upgrade -y");
+        if (has(/\b(update|upgrade|refresh)\b/) && has(/\b(packages?|termux|system|everything|pkg)\b/)) {
+          pre.push(["Refresh package indexes and upgrade installed packages", "pkg update -y && pkg upgrade -y"]);
         }
+        if (has(/\bstorage\b/) && has(/\b(access|permission|folders?|directory|sdcard|setup|enable|grant)\b/)) needStorage();
+        if (has(/\bwake ?lock\b|\bkeep\b.*\bawake\b|\bprevent\b.*\bsleep\b/)) add("Keep the device awake while scripts run", "termux-wake-lock");
 
-        if (packages.length) {
-          if (wantComments) lines.push("\n# Install required Termux packages");
-          lines.push(`pkg install -y ${packages.join(" ")}`);
-        }
+        const mk = /\b(?:(?:create|make)\s+(?:a\s+|the\s+)?(?:new\s+)?(?:folder|directory|dir)|mkdir)\s+(?:called\s+|named\s+)?((?:~|\.|\/)?[\w.\/-]+)/i.exec(raw);
+        if (mk) add("Create the folder", `mkdir -p ${pth(mk[1])}`);
+        const tc = /\b(?:(?:create|make)\s+(?:a\s+|the\s+)?(?:new\s+)?(?:empty\s+)?file|touch)\s+(?:called\s+|named\s+)?((?:~|\.|\/)?[\w.\/-]+)/i.exec(raw);
+        if (tc) add("Create the file", `touch ${pth(tc[1])}`);
 
-        if (/\bstorage\b/.test(normalized) && /\b(access|permission|folder|directory)\b/.test(normalized)) {
-          if (wantComments) lines.push("\n# Request access to shared storage");
-          lines.push("termux-setup-storage");
-        }
-
-        if (/\bweb server\b|http server/.test(normalized)) {
-          const portMatch = normalized.match(/\b(?:port|at)\s+(\d{2,5})\b/);
-          const port = portMatch ? Math.min(65535, Math.max(1, Number(portMatch[1]))) : 8080;
-          if (!packages.includes("python")) packages.push("python");
-          if (wantComments) lines.push("\n# Serve the current directory over HTTP");
-          lines.push(`python -m http.server ${port} --bind 127.0.0.1`);
+        const url = (raw.match(/(?:https?:\/\/|git@)[^\s,]+/) || [])[0];
+        const short = /\bclone\s+(?:https?:\/\/)?(?:github\.com\/)?([\w.-]+\/[\w.-]+)(?=[\s,]|$)/i.exec(raw);
+        if (short || (url && /\.git$|^git@/.test(url))) {
+          pkgs.add("git");
+          const to = /\b(?:to|into)\s+((?:~|\.|\/)[\w.\/-]+)/i.exec(raw);
+          add("Clone the repository", `git clone ${shellQuote(short ? "https://github.com/" + short[1] : url)}${to ? " " + pth(to[1]) : ""}`);
+        } else if (url && has(/\b(download|fetch|get|save)\b/)) {
+          pkgs.add("curl");
+          const out = /\b(?:as|named|to)\s+((?:~|\.|\/)?[\w.\/-]+\.\w+)/i.exec(raw);
+          add("Download the file", `curl -fL ${out ? "-o " + pth(out[1]) : "-O"} ${shellQuote(url)}`);
         }
 
-        if (/\bssh\b/.test(normalized) || /\bssh server\b/.test(normalized)) {
-          if (!packages.includes("openssh")) packages.unshift("openssh");
-          if (wantComments) lines.push("\n# Start the SSH daemon");
-          lines.push("sshd");
-          lines.push('echo "SSH started. Connect with: ssh $(whoami)@<device-ip> -p 8022"');
+        const bk = /\b(?:back ?up|compress|archive|zip|tar)\s+(?:up\s+)?(?:the\s+)?(?:folder\s+|directory\s+)?((?:~|\/)[\w.\/-]+)(?:\s+(?:to|into)\s+((?:~|\/)[\w.\/-]+))?/i.exec(raw);
+        if (bk) {
+          const dest = bk[2] || "~/storage/shared/Backups";
+          if (dest.includes("storage/shared")) needStorage();
+          add("Set source and destination", `SRC=${pth(bk[1])}; DEST=${pth(dest)}`);
+          add("", 'mkdir -p "$DEST"');
+          add("Create a timestamped archive", 'tar -czf "$DEST/$(basename "$SRC")-$(date +%Y%m%d-%H%M%S).tar.gz" -C "$(dirname "$SRC")" "$(basename "$SRC")"');
         }
 
-        const cloneMatch = text.match(/(?:clone|download)\s+(https?:\/\/\S+|git@\S+)(?:\s+(?:to|into)\s+([A-Za-z0-9_.\/ -]+))?/i);
-        if (cloneMatch) {
-          const target = cloneMatch[2]?.trim();
-          if (!packages.includes("git")) packages.unshift("git");
-          if (wantComments) lines.push("\n# Clone the repository");
-          lines.push(`git clone ${shellQuote(cloneMatch[1])}${target ? ` ${shellQuote(target)}` : ""}`);
+        if (has(/\b(venv|virtualenv|virtual environment)\b/)) {
+          pkgs.add("python");
+          add("Create and activate a virtual environment", "python -m venv .venv && source .venv/bin/activate");
+        }
+        const pip = takeAfter(t, /\bpip3? install\b/);
+        if (pip.length) { pkgs.add("python"); add("Install Python libraries", `pip install ${pip.join(" ")}`); }
+
+        if (has(/\bssh\b/) && has(/\b(start|run|enable|launch|server|daemon|stop|kill|disable)\b/)) {
+          pkgs.add("openssh");
+          if (has(/\b(stop|kill|disable)\b/)) add("Stop the SSH daemon", "pkill sshd");
+          else {
+            add("Start the SSH daemon (set a password first with: passwd)", "sshd");
+            add("", 'echo "SSH is on port 8022. Connect with: ssh $(whoami)@<device-ip> -p 8022"');
+          }
         }
 
-        if (lines.length === (wantSafety ? 2 : 1)) {
-          lines.push("\n# Review this task and break it into a specific command");
-          lines.push("# Example: install python, git, and curl");
-          lines.push("# Example: start a Python web server on port 8080");
+        const msg = (raw.match(/["\u201c]([^"\u201d]+)["\u201d]/) || [, "Hello from Termux"])[1];
+        const table = [
+          [/\bbattery\b/, "Show battery status", "termux-battery-status", "termux-api"],
+          [/\b(notification|notify)\b/, "Show a notification", `termux-notification --title Termux --content ${shellQuote(msg)}`, "termux-api"],
+          [/\bclipboard\b/, "Print the clipboard", "termux-clipboard-get", "termux-api"],
+          [/\b(vibrate|vibration)\b/, "Vibrate briefly", "termux-vibrate -d 500", "termux-api"],
+          [/\b(speak|tts|text to speech|read aloud)\b/, "Speak a message", `termux-tts-speak ${shellQuote(msg)}`, "termux-api"],
+          [/\b(location|gps)\b/, "Get the device location", "termux-location", "termux-api"],
+          [/\b(take|snap)\s+(a\s+)?(photo|picture)\b/, "Take a photo", 'termux-camera-photo "$HOME/photo.jpg"', "termux-api"],
+          [/\bwi-?fi (info|status)\b/, "Show Wi-Fi connection info", "termux-wifi-connectioninfo", "termux-api"],
+          [/\b(disk|storage) (space|usage)\b/, "Show free disk space", 'df -h "$HOME"'],
+          [/\b(memory|ram) (usage|info)\b|\bfree memory\b/, "Show memory usage", "free -h"],
+          [/\b(ip address|my ip|local ip)\b/, "Show network addresses", "ifconfig", "net-tools"],
+          [/\b(system|device) info\b|\bneofetch\b/, "Show system information", "neofetch", "neofetch"]
+        ];
+        for (const [re, c, cmd, pk] of table) if (re.test(t)) { add(c, cmd); if (pk) pkgs.add(pk); }
+        if (pkgs.has("termux-api")) notes.push("Termux:API commands also need the Termux:API app installed from the same source as Termux (F-Droid or GitHub).");
+
+        if (has(/\b(web|http|file) ?server\b|\bserve\b/)) {
+          const port = Math.min(65535, Math.max(1, +((t.match(/\b(?:port|on|at)\s+(\d{2,5})\b/) || [, 8080])[1])));
+          const share = has(/\b(lan|network|wifi|wi-fi|share|sharing|public|other devices)\b/);
+          const dir = /\b(?:serve|from|in|folder|directory)\s+((?:~|\/)[\w.\/-]*)/i.exec(raw);
+          pkgs.add("python");
+          if (dir) add("Move into the folder to serve", `cd ${pth(dir[1])}`);
+          last.push([share ? "Serve over your network (anyone on your Wi-Fi can open it)" : "Serve the current directory (this device only)", `python -m http.server ${port} --bind ${share ? "0.0.0.0" : "127.0.0.1"}`]);
+          notes.push(`Server URL: http://${share ? "<device-ip>" : "127.0.0.1"}:${port}. Press Ctrl+C to stop it.`);
         }
 
-        return { script: lines.join("\n") + "\n", packages };
+        const L = ["#!/data/data/com.termux/files/usr/bin/bash", "set -e", ""];
+        if (o.safety) L.push('command -v pkg >/dev/null 2>&1 || { echo "This script must run in Termux."; exit 1; }');
+        const out = (c, cmd) => { if (o.comments && c) L.push("", "# " + c); L.push(cmd); };
+        pre.forEach(x => out(...x));
+        if (pkgs.size) out("Install required Termux packages", `pkg install -y ${[...pkgs].join(" ")}`);
+        unknown.forEach(u => out(`"${u}" isn't in my package list, so try it and report if missing`, `pkg install -y ${u} || echo "Package ${u} not found. Try: pkg search ${u}"`));
+        [...main, ...last].forEach(x => out(...x));
+        if (L.length <= 4 && !pkgs.size) {
+          L.push("", "# I couldn't map that to a known task offline.", "# Try: install python and git / back up ~/projects / show battery status", "# Or turn on AI mode for open-ended requests.");
+          notes.push("No offline rule matched. AI mode can handle open-ended requests.");
+        }
+        return { script: L.join("\n") + "\n", packages: [...pkgs], note: notes.join(" ") };
       }
 
       function showPackages(packages) {
@@ -553,27 +622,97 @@
       }
 
       function toOneLine(script) {
-        return script
-          .split("\n")
-          .filter(line => line && !line.startsWith("#") && line !== "set -e")
-          .join(" && ");
+        const cmds = script.split("\n").filter(l => l.trim() && !l.startsWith("#") && l !== "set -e");
+        return cmds.some(l => BLOCK.test(l)) ? "" : cmds.join(" && ");
       }
 
-      function render(text) {
+      const KEY_NAME = "termux-translator-key";
+      const useAI = document.getElementById("use-ai");
+      const aiBox = document.getElementById("ai-box");
+      const keyInput = document.getElementById("api-key");
+      const rememberKey = document.getElementById("remember-key");
+      const refineBtn = document.getElementById("refine");
+      const translateBtn = document.getElementById("translate");
+      let busy = false;
+
+      try {
+        const saved = localStorage.getItem(KEY_NAME);
+        if (saved) { keyInput.value = saved; rememberKey.checked = true; }
+      } catch {}
+
+      function updateRefine() { refineBtn.hidden = !(useAI.checked && generatedScript); }
+
+      async function aiTranslate(text, o, previous) {
+        const key = keyInput.value.trim();
+        if (!key) throw new Error("Paste your Anthropic API key under AI mode first");
+        try { rememberKey.checked ? localStorage.setItem(KEY_NAME, key) : localStorage.removeItem(KEY_NAME); } catch {}
+        const system = `You write Termux (Android, no root) bash scripts from plain-language requests. Start with #!/data/data/com.termux/files/usr/bin/bash and set -e. Use pkg (never apt or sudo), paths under $HOME, and ~/storage/shared only after termux-setup-storage. Make scripts idempotent, quote variables, and ask for confirmation before anything destructive. Termux:API commands need the termux-api package and the Termux:API app. ${o.comments ? "Add short comments." : "Add no comments."} ${o.safety ? "Check the script is running inside Termux." : ""} Refuse requests meant to harm devices, data or people. Reply with ONLY JSON: {"script": string, "packages": string[], "explanation": string, "warnings": string[]}. Keep explanation to two sentences. If the task can't be done in Termux, say so there and give the closest safe script.`;
+        const ctl = new AbortController();
+        const timer = setTimeout(() => ctl.abort(), 60000);
+        try {
+          const res = await fetch("https://api.anthropic.com/v1/messages", {
+            method: "POST",
+            signal: ctl.signal,
+            headers: {
+              "content-type": "application/json",
+              "x-api-key": key,
+              "anthropic-version": "2023-06-01",
+              "anthropic-dangerous-direct-browser-access": "true"
+            },
+            body: JSON.stringify({
+              model: "claude-sonnet-5-5",
+              max_tokens: 2000,
+              system,
+              messages: [{ role: "user", content: previous ? `Current script:\n${previous}\n\nRevise it as follows: ${text}` : text }]
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error?.message || `API error ${res.status}`);
+          const raw = data.content.filter(b => b.type === "text").map(b => b.text).join("");
+          const json = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1));
+          if (typeof json.script !== "string" || !json.script.startsWith("#!")) throw new Error("the reply wasn't a valid script");
+          return {
+            script: json.script.trimEnd() + "\n",
+            packages: (json.packages || []).map(String),
+            note: [json.explanation, ...(json.warnings || []).map(w => "Warning: " + w)].filter(Boolean).join(" ")
+          };
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function render(text, refine = false) {
+        if (busy) return;
+        busy = true;
         errorBanner.classList.remove("visible");
         errorBanner.textContent = "";
+        const o = { comments: commentsInput.checked, safety: safetyInput.checked };
+        const label = translateBtn.textContent;
+        let warn = "";
         try {
-          const result = translate(text);
+          let result;
+          if (useAI.checked && text.trim()) {
+            translateBtn.textContent = "Thinking...";
+            translateBtn.disabled = refineBtn.disabled = true;
+            try {
+              result = await aiTranslate(text, o, refine ? generatedScript : "");
+            } catch (e) {
+              warn = `AI mode failed (${e.name === "AbortError" ? "timed out" : e.message}). Showing the offline result instead.`;
+              result = localTranslate(text, o);
+            }
+          } else {
+            result = localTranslate(text, o);
+          }
           generatedScript = result.script;
           output.textContent = generatedScript;
           lineCount.textContent = `${generatedScript.split("\n").length - 1} lines`;
           oneLiner.value = toOneLine(generatedScript);
           showPackages(result.packages);
-          explanation.textContent = "Generated locally. Review the script carefully before running commands that change packages or system state.";
+          explanation.textContent = (result.note ? result.note + " " : "") + "Review the script before running it.";
           explanation.classList.add("visible");
-          copyButton.disabled = false;
-          downloadButton.disabled = false;
+          copyButton.disabled = downloadButton.disabled = false;
           copyOneButton.disabled = !oneLiner.value;
+          if (warn) { errorBanner.textContent = warn; errorBanner.classList.add("visible"); }
         } catch (error) {
           generatedScript = "";
           output.textContent = "# Your generated script will appear here.";
@@ -581,13 +720,19 @@
           oneLiner.value = "";
           showPackages([]);
           explanation.classList.remove("visible");
-          copyButton.disabled = true;
-          downloadButton.disabled = true;
-          copyOneButton.disabled = true;
+          copyButton.disabled = downloadButton.disabled = copyOneButton.disabled = true;
           errorBanner.textContent = error.message;
           errorBanner.classList.add("visible");
+        } finally {
+          translateBtn.textContent = label;
+          translateBtn.disabled = refineBtn.disabled = false;
+          busy = false;
+          updateRefine();
         }
       }
+
+      useAI.addEventListener("change", () => { aiBox.hidden = !useAI.checked; updateRefine(); });
+      refineBtn.addEventListener("click", () => render(requestInput.value, true));
 
       async function copyText(text, button) {
         if (!text) return;
@@ -626,6 +771,8 @@
         downloadButton.disabled = true;
         copyOneButton.disabled = true;
       });
+
+      document.getElementById("clear").addEventListener("click", updateRefine);
 
       document.querySelectorAll("[data-example]").forEach(button => {
         button.addEventListener("click", () => {
