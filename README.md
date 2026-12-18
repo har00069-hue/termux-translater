@@ -28,3 +28,8 @@ the single source of truth.
 
 Pushing to `main` builds an APK artifact in GitHub Actions. Pushing a version
 tag such as `v1.0.0` also publishes the APK as a GitHub Release asset.
+
+## Smarter translation (v1.1.0)
+
+- **Offline engine**: handles package installs (with unknown-package fallback), updates, storage access, web servers (port, folder, LAN sharing), SSH start/stop, `git clone user/repo`, file downloads, timestamped backups, folders/files, Python venv and pip, wake lock, Termux:API actions and system info. Destructive requests are refused.
+- **AI mode (optional)**: tick "AI mode (Claude)", paste your own Anthropic API key, and describe any task in plain language. Use **Refine** to tweak the last script ("also log output to a file"). If the API call fails, the offline result is shown instead. The key is only saved on the device if you tick "Remember".
