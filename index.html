@@ -41,10 +41,14 @@
         line-height: 1.5;
       }
 
-      button, textarea, input, select { font: inherit; color: var(--text); }
+      button, textarea, input { font: inherit; }
+
+      button, textarea, input {
+        color: var(--text);
+      }
 
       .wrap {
-        width: min(1020px, 100%);
+        width: min(960px, 100%);
         margin: 0 auto;
         padding: 16px;
       }
@@ -78,8 +82,17 @@
         font: 700 16px var(--mono);
       }
 
-      .brand h1 { margin: 0; font-size: 18px; line-height: 1.2; }
-      .brand p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+      .brand h1 {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.2;
+      }
+
+      .brand p {
+        margin: 3px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
 
       .local-status {
         display: inline-flex;
@@ -95,11 +108,8 @@
         height: 8px;
         border-radius: 50%;
         background: var(--accent-hover);
-        box-shadow: 0 0 0 3px rgba(63, 185, 80, .12);
+        box-shadow: 0 0 0 3px rgba(63, 185, 80, .1);
       }
-
-      .status-dot.ai { background: var(--info); box-shadow: 0 0 0 3px rgba(88, 166, 255, .15); }
-      .status-dot.fallback { background: var(--warn); box-shadow: 0 0 0 3px rgba(210, 153, 34, .15); }
 
       .grid {
         display: grid;
@@ -107,7 +117,7 @@
         gap: 16px;
       }
 
-      @media (min-width: 860px) {
+      @media (min-width: 820px) {
         .grid { grid-template-columns: 1.05fr 1fr; align-items: start; }
       }
 
@@ -128,12 +138,6 @@
         font-size: 14px;
       }
 
-      .title-right {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-
       label {
         display: block;
         margin-bottom: 6px;
@@ -141,7 +145,8 @@
         font-size: 12px;
       }
 
-      textarea, input, select {
+      textarea,
+      input {
         width: 100%;
         background: var(--bg);
         border: 1px solid var(--border);
@@ -149,18 +154,15 @@
       }
 
       textarea {
-        min-height: 140px;
+        min-height: 150px;
         resize: vertical;
         padding: 12px;
         font-size: 14px;
       }
 
-      select, input[type="text"], input[type="password"] {
-        padding: 8px 10px;
-        font-size: 12.5px;
-      }
-
-      textarea:focus, input:focus, select:focus, button:focus-visible {
+      textarea:focus,
+      input:focus,
+      button:focus-visible {
         outline: 2px solid transparent;
         border-color: var(--info);
         box-shadow: 0 0 0 3px rgba(88, 166, 255, .18);
@@ -189,24 +191,39 @@
         transition: background .15s ease, border-color .15s ease, transform .15s ease;
       }
 
-      button:hover:not(:disabled) { background: #30363d; border-color: #6e7681; }
+      button:hover:not(:disabled) {
+        background: #30363d;
+        border-color: #6e7681;
+      }
+
       button:active:not(:disabled) { transform: translateY(1px); }
       button:disabled { opacity: .55; cursor: not-allowed; }
 
-      button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-      button.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+      button.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
 
-      button.small { min-height: 28px; padding: 3px 8px; font-size: 11.5px; }
-      button.danger-btn:hover:not(:disabled) { border-color: var(--danger); color: #ffb7b2; }
+      button.primary:hover:not(:disabled) {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+      }
+
+      button.small {
+        min-height: 30px;
+        padding: 4px 9px;
+        font-size: 12px;
+      }
 
       .chip {
-        min-height: 28px;
+        min-height: 30px;
         border-radius: 999px;
         color: var(--muted);
         background: var(--bg);
         font-weight: 500;
-        font-size: 12px;
       }
+
       .chip:hover { color: var(--text); border-color: var(--info); }
 
       .options-row {
@@ -218,7 +235,7 @@
         font-size: 13px;
       }
 
-      .options-row label, label.inline {
+      .options-row label {
         display: inline-flex;
         align-items: center;
         gap: 7px;
@@ -226,58 +243,19 @@
         cursor: pointer;
       }
 
-      .options-row input, label.inline input { width: 16px; height: 16px; accent-color: var(--accent); }
+      .options-row input { width: 16px; height: 16px; accent-color: var(--accent); }
 
-      .submit-row { display: flex; flex-wrap: wrap; gap: 8px; }
-      .submit-row button.primary { flex: 1 1 160px; min-height: 42px; }
-
-      .ai-box {
-        display: grid;
-        gap: 10px;
-        margin-bottom: 14px;
-        padding: 12px;
-        background: var(--bg);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-      }
-
-      .ai-row {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-      }
-      @media (max-width: 520px) {
-        .ai-row { grid-template-columns: 1fr; }
-      }
-
-      .ai-actions {
+      .submit-row {
         display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
         gap: 8px;
       }
 
-      .ai-box input[type="password"], .ai-box input[type="text"] { font-family: var(--mono); font-size: 12px; }
-      .hint { margin: 0; color: var(--muted); font-size: 11.5px; line-height: 1.4; }
-
-      .badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        padding: 2px 8px;
-        border-radius: 999px;
-        font-size: 11px;
-        font-weight: 600;
-        border: 1px solid var(--border);
-        background: var(--bg);
-        color: var(--muted);
+      .submit-row button.primary {
+        flex: 1;
+        min-height: 42px;
       }
-      .badge.offline { border-color: rgba(63, 185, 80, .35); color: var(--accent-hover); background: rgba(46, 160, 67, .12); }
-      .badge.ai { border-color: rgba(88, 166, 255, .4); color: var(--info); background: rgba(88, 166, 255, .12); }
-      .badge.fallback { border-color: rgba(210, 153, 34, .45); color: #e3b341; background: rgba(210, 153, 34, .12); }
 
-      .pkg-bar, .lint-bar {
+      .pkg-bar {
         display: none;
         margin-bottom: 12px;
         padding: 10px 12px;
@@ -285,12 +263,12 @@
         border: 1px solid var(--border);
         border-radius: 8px;
       }
-      .pkg-bar.visible, .lint-bar.visible { display: block; }
+
+      .pkg-bar.visible { display: block; }
 
       .pkg-header {
         display: flex;
         justify-content: space-between;
-        align-items: center;
         gap: 8px;
         margin-bottom: 8px;
         color: var(--muted);
@@ -298,6 +276,7 @@
       }
 
       .pkg-list { display: flex; flex-wrap: wrap; gap: 6px; }
+
       .pkg-pill {
         padding: 3px 8px;
         background: var(--surface-2);
@@ -307,18 +286,20 @@
         font: 12px var(--mono);
       }
 
-      .lint-bar { border-color: rgba(210, 153, 34, .35); background: rgba(210, 153, 34, .06); }
-      .lint-list { margin: 0; padding-left: 18px; color: #e3b341; font-size: 12px; }
-      .lint-list li + li { margin-top: 3px; }
-
       .oneliner-bar {
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
         align-items: center;
-        margin-top: 12px;
+        margin-bottom: 12px;
       }
-      .oneliner-bar input { flex: 1 1 160px; min-height: 36px; padding: 7px 10px; font: 12px var(--mono); }
+
+      .oneliner-bar input {
+        flex: 1 1 140px;
+        min-height: 36px;
+        padding: 7px 10px;
+        font: 12px var(--mono);
+      }
 
       .output-box {
         min-height: 220px;
@@ -334,25 +315,30 @@
         overflow-wrap: anywhere;
       }
 
-      .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
 
-      .explanation, .error-banner {
+      .explanation,
+      .error-banner {
         display: none;
         margin-top: 12px;
         padding: 10px 12px;
         border-radius: 8px;
         font-size: 13px;
       }
+
       .explanation.visible {
         display: block;
         background: rgba(88, 166, 255, .08);
         border: 1px solid rgba(88, 166, 255, .25);
       }
+
       .error-banner.visible {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
+        display: block;
         background: rgba(248, 81, 73, .08);
         border: 1px solid rgba(248, 81, 73, .35);
         color: #ffb7b2;
@@ -360,34 +346,12 @@
 
       .count { color: var(--muted); font-size: 12px; }
 
-      .recipes-section { margin-top: 16px; }
-      .recipes-list { display: grid; gap: 8px; }
-      .recipe-item {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding: 9px 11px;
-        background: var(--bg);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-      }
-      .recipe-meta { min-width: 0; }
-      .recipe-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .recipe-sub { font-size: 11px; color: var(--muted); }
-      .recipe-btns { display: flex; gap: 6px; flex-shrink: 0; }
-
-      .history-info {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        margin-bottom: 10px;
-        font-size: 12px;
-        color: var(--muted);
-      }
-
       [hidden] { display: none !important; }
+      .ai-box { display: grid; gap: 6px; margin-bottom: 14px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; }
+      .ai-box label.inline { display: flex; align-items: center; gap: 7px; margin: 0; }
+      .ai-box label.inline input { width: 16px; height: 16px; accent-color: var(--accent); }
+      .ai-box input[type="password"] { padding: 8px 10px; font: 12px var(--mono); }
+      .hint { margin: 0; color: var(--muted); font-size: 12px; }
 
       @media (max-width: 520px) {
         .wrap { padding: 10px; }
@@ -409,212 +373,94 @@
           <div class="prompt-badge" aria-hidden="true">&gt;_</div>
           <div>
             <h1>Termux Script Translator</h1>
-            <p>Multi-step offline engine + multi-provider AI + static shell lint</p>
+            <p>Turn plain-language tasks into shell scripts</p>
           </div>
         </div>
-        <div class="local-status" id="header-status">
-          <span class="status-dot" id="status-dot"></span>
-          <span id="status-text">Offline engine ready</span>
-        </div>
-      </header>
-
-      <div class="grid">
-        <section class="card" aria-labelledby="request-title">
-          <h2 class="card-title" id="request-title">Describe a task</h2>
-          <label for="request">What should the script do? (Chain steps with "then" or ";")</label>
-          <textarea id="request" maxlength="2000" placeholder="Example: update packages, then clone user/repo into ~/app, then create a venv and start a web server on port 8080"></textarea>
-
-          <div class="chips" aria-label="Example requests">
-            <button class="chip" type="button" data-example="Update Termux packages">Update packages</button>
-            <button class="chip" type="button" data-example="Install Python, Git, and jq; then create a venv">Python + venv</button>
-            <button class="chip" type="button" data-example="Start a Python web server on port 8080 over LAN">LAN web server</button>
-            <button class="chip" type="button" data-example="Start SSH server and keep device awake">SSH + wake lock</button>
-            <button class="chip" type="button" data-example="Back up ~/projects to ~/storage/shared/Backups">Backup folder</button>
-            <button class="chip" type="button" data-example="Show battery status and send a notification &quot;Check complete&quot;">Battery + notify</button>
-          </div>
-
-          <div class="options-row">
-            <label><input id="comments" type="checkbox" checked /> Add comments</label>
-            <label><input id="safety" type="checkbox" checked /> Safety checks</label>
-            <label><input id="use-ai" type="checkbox" /> AI mode</label>
-          </div>
-
-          <div class="ai-box" id="ai-box" hidden>
-            <div class="ai-row">
-              <div>
-                <label for="ai-provider">Provider</label>
-                <select id="ai-provider">
-                  <option value="anthropic">Anthropic (Claude)</option>
-                  <option value="openai">OpenAI-compatible / Ollama</option>
-                  <option value="gemini">Google Gemini</option>
-                </select>
-              </div>
-              <div>
-                <label for="ai-model">Model</label>
-                <input id="ai-model" type="text" placeholder="claude-sonnet-4-5" />
-              </div>
+        <div class="local-status">
+          <span class="status-dot">
+          </span>Local translator</div>
+        </header>
+        <div class="grid">
+          <section class="card" aria-labelledby="request-title">
+            <h2 class="card-title" id="request-title">Describe a task</h2>
+            <label for="request">What should the script do?</label>
+            <textarea id="request" maxlength="1000" placeholder="Example: install python and start a web server">
+            </textarea>
+            <div class="chips" aria-label="Example requests">
+              <button class="chip" type="button" data-example="Update Termux packages">Update packages</button>
+              <button class="chip" type="button" data-example="Install Python, Git, and Vim">Install tools</button>
+              <button class="chip" type="button" data-example="Start a Python web server on port 8080">Web server</button>
+              <button class="chip" type="button" data-example="Start SSH server">SSH server</button>
+              <button class="chip" type="button" data-example="Enable storage access">Storage access</button>
+              <button class="chip" type="button" data-example="Back up ~/projects to ~/storage/shared/Backups">Backup folder</button>
+              <button class="chip" type="button" data-example="Show battery status and send a notification">Battery + notify</button>
             </div>
-
-            <div id="endpoint-wrap" hidden>
-              <label for="ai-endpoint">Base URL (e.g., Ollama, OpenRouter, Groq)</label>
-              <input id="ai-endpoint" type="text" placeholder="http://127.0.0.1:11434/v1/chat/completions" />
-            </div>
-
-            <div>
-              <label for="api-key">API key <span id="key-note" class="hint">(optional for local Ollama)</span></label>
-              <input id="api-key" type="password" autocomplete="off" placeholder="sk-ant-..." />
-            </div>
-
-            <div class="ai-actions">
-              <label class="inline"><input id="remember-key" type="checkbox" /> Remember on this device</label>
-              <button class="small danger-btn" id="forget-key" type="button">Forget saved key</button>
-            </div>
-            <p class="hint">Keys stay in your browser's localStorage only when "Remember" is checked. Requests go directly to your chosen endpoint.</p>
-          </div>
-
-          <div class="history-info" id="history-info" hidden>
-            <span id="history-label">0 refinement turns in context</span>
-            <button class="small" id="reset-history" type="button">Reset context</button>
-          </div>
-
-          <div class="submit-row">
-            <button class="primary" id="translate" type="button">Translate to script</button>
-            <button id="refine" type="button" hidden>Refine</button>
-            <button id="clear" type="button" aria-label="Clear input">Clear</button>
-          </div>
-
-          <div class="error-banner" id="error" role="alert">
-            <span id="error-text"></span>
-            <button class="small" id="retry-ai" type="button" hidden>Retry AI</button>
-          </div>
-        </section>
-
-        <section class="card" aria-labelledby="output-title">
-          <h2 class="card-title" id="output-title">
-            <span>Generated script</span>
-            <span class="title-right">
-              <span class="badge offline" id="source-badge" hidden>Offline</span>
-              <span class="count" id="line-count">0 lines</span>
-            </span>
-          </h2>
-
-          <div class="pkg-bar" id="packages">
-            <div class="pkg-header">
-              <span>Detected packages</span>
-              <button class="small" id="copy-packages" type="button">Copy</button>
-            </div>
-            <div class="pkg-list" id="package-list"></div>
-          </div>
-
-          <div class="lint-bar" id="lint-bar">
-            <div class="pkg-header">
-              <span>Static lint &amp; Termux checks</span>
-            </div>
-            <ul class="lint-list" id="lint-list"></ul>
-          </div>
-
-          <pre class="output-box" id="output" tabindex="0" aria-live="polite"># Your generated script will appear here.</pre>
-
-          <div class="toolbar">
-            <button id="copy" type="button" disabled>Copy script</button>
-            <button id="download" type="button" disabled>Download .sh</button>
-            <button id="save-recipe" type="button" disabled>Save recipe</button>
-          </div>
-
-          <div class="explanation" id="explanation"></div>
-
-          <div class="oneliner-bar">
-            <input id="oneliner" readonly aria-label="One-line command" placeholder="One-liner appears here for simple scripts" />
-            <button id="copy-oneliner" type="button" disabled>Copy command</button>
-          </div>
-        </section>
-      </div>
-
-      <section class="card recipes-section" aria-labelledby="recipes-title">
-        <h2 class="card-title" id="recipes-title">
-          <span>Saved recipes</span>
-          <span class="count" id="recipe-count">0 saved</span>
-        </h2>
-        <div class="recipes-list" id="recipes-list">
-          <p class="hint" id="recipes-empty">Save any generated script to re-open or refine it later.</p>
-        </div>
-      </section>
-    </main>
-
-    <script>
+            <div class="options-row">
+              <label>
+                <input id="comments" type="checkbox" checked /> Add comments</label>
+                <label>
+                  <input id="safety" type="checkbox" checked /> Add safety checks</label>
+                  <label>
+                    <input id="use-ai" type="checkbox" /> AI mode (Claude)</label>
+                  </div>
+                  <div class="ai-box" id="ai-box" hidden>
+                    <label for="api-key">Anthropic API key</label>
+                    <input id="api-key" type="password" autocomplete="off" placeholder="sk-ant-..." />
+                    <label class="inline">
+                      <input id="remember-key" type="checkbox" /> Remember on this device</label>
+                      <p class="hint">AI mode sends your request (and the current script when refining) to Anthropic. Without it, everything stays offline.</p>
+                    </div>
+                    <div class="submit-row">
+                      <button class="primary" id="translate" type="button">Translate to script</button>
+                      <button id="refine" type="button" hidden>Refine</button>
+                      <button id="clear" type="button" aria-label="Clear input">Clear</button>
+                    </div>
+                    <div class="error-banner" id="error" role="alert">
+                    </div>
+                  </section>
+                  <section class="card" aria-labelledby="output-title">
+                    <h2 class="card-title" id="output-title">
+                      <span>Generated script</span>
+                      <span class="count" id="line-count">0 lines</span>
+                    </h2>
+                    <div class="pkg-bar" id="packages">
+                      <div class="pkg-header">
+                        <span>Detected packages</span>
+                        <button class="small" id="copy-packages" type="button">Copy</button>
+                      </div>
+                      <div class="pkg-list" id="package-list">
+                      </div>
+                    </div>
+                    <pre class="output-box" id="output" tabindex="0" aria-live="polite"># Your generated script will appear here.</pre>
+                    <div class="toolbar">
+                      <button id="copy" type="button" disabled>Copy script</button>
+                      <button id="download" type="button" disabled>Download .sh</button>
+                    </div>
+                    <div class="explanation" id="explanation">
+                    </div>
+                    <div class="oneliner-bar">
+                      <input id="oneliner" readonly aria-label="One-line command" />
+                      <button id="copy-oneliner" type="button" disabled>Copy command</button>
+                    </div>
+                  </section>
+                </div>
+              </main>
+              <script>
       const requestInput = document.getElementById("request");
       const commentsInput = document.getElementById("comments");
       const safetyInput = document.getElementById("safety");
       const output = document.getElementById("output");
       const explanation = document.getElementById("explanation");
       const errorBanner = document.getElementById("error");
-      const errorText = document.getElementById("error-text");
-      const retryAiBtn = document.getElementById("retry-ai");
       const lineCount = document.getElementById("line-count");
-      const sourceBadge = document.getElementById("source-badge");
-      const statusDot = document.getElementById("status-dot");
-      const statusText = document.getElementById("status-text");
       const oneLiner = document.getElementById("oneliner");
       const copyButton = document.getElementById("copy");
       const downloadButton = document.getElementById("download");
-      const saveRecipeButton = document.getElementById("save-recipe");
       const copyOneButton = document.getElementById("copy-oneliner");
       const packageBar = document.getElementById("packages");
       const packageList = document.getElementById("package-list");
-      const lintBar = document.getElementById("lint-bar");
-      const lintList = document.getElementById("lint-list");
-      const recipesList = document.getElementById("recipes-list");
-      const recipeCount = document.getElementById("recipe-count");
-      const historyInfo = document.getElementById("history-info");
-      const historyLabel = document.getElementById("history-label");
-      const resetHistoryBtn = document.getElementById("reset-history");
-
-      const useAI = document.getElementById("use-ai");
-      const aiBox = document.getElementById("ai-box");
-      const aiProvider = document.getElementById("ai-provider");
-      const aiModel = document.getElementById("ai-model");
-      const aiEndpoint = document.getElementById("ai-endpoint");
-      const endpointWrap = document.getElementById("endpoint-wrap");
-      const keyInput = document.getElementById("api-key");
-      const keyNote = document.getElementById("key-note");
-      const rememberKey = document.getElementById("remember-key");
-      const forgetKeyBtn = document.getElementById("forget-key");
-      const refineBtn = document.getElementById("refine");
-      const translateBtn = document.getElementById("translate");
-
-      const STORE_SETTINGS = "termux-translator-settings-v2";
-      const STORE_KEYS = "termux-translator-keys-v2";
-      const STORE_RECIPES = "termux-translator-recipes-v2";
-
-      const PROVIDER_DEFAULTS = {
-        anthropic: {
-          model: "claude-sonnet-4-5",
-          endpoint: "https://api.anthropic.com/v1/messages",
-          placeholder: "sk-ant-...",
-          needsEndpoint: false,
-          needsKey: true
-        },
-        openai: {
-          model: "llama3.2",
-          endpoint: "http://127.0.0.1:11434/v1/chat/completions",
-          placeholder: "sk-... (leave blank for local Ollama)",
-          needsEndpoint: true,
-          needsKey: false
-        },
-        gemini: {
-          model: "gemini-2.5-flash",
-          endpoint: "https://generativelanguage.googleapis.com/v1beta/models/",
-          placeholder: "AIza...",
-          needsEndpoint: false,
-          needsKey: true
-        }
-      };
 
       let generatedScript = "";
-      let lastRequestText = "";
-      let lastRefineFlag = false;
-      let busy = false;
-      let chatHistory = []; // [{ role: "user"|"assistant", content: string }]
 
       const PKG = {
         python: "python", python3: "python", pip: "python", git: "git", vim: "vim", nano: "nano", curl: "curl",
@@ -624,8 +470,7 @@
         cmake: "cmake", htop: "htop", neofetch: "neofetch", tree: "tree", jq: "jq", ripgrep: "ripgrep", rg: "ripgrep",
         fd: "fd", rsync: "rsync", php: "php", ruby: "ruby", java: "openjdk-17", openjdk: "openjdk-17", sqlite: "sqlite",
         mariadb: "mariadb", postgresql: "postgresql", redis: "redis", tor: "tor", nmap: "nmap", imagemagick: "imagemagick",
-        "yt-dlp": "yt-dlp", ytdlp: "yt-dlp", cronie: "cronie", bc: "bc", ncdu: "ncdu", lua: "lua54", perl: "perl", sox: "sox",
-        nettools: "net-tools", "net-tools": "net-tools", ifconfig: "net-tools"
+        "yt-dlp": "yt-dlp", ytdlp: "yt-dlp", cronie: "cronie", bc: "bc", ncdu: "ncdu", lua: "lua54", perl: "perl", sox: "sox"
       };
       const AMBIG = new Set(["go", "make", "fd", "tor", "bc", "java", "rust", "lua", "perl", "pip"]);
       const SKIP = new Set(["and", "also", "plus", "the", "a", "an", "some", "my"]);
@@ -652,392 +497,121 @@
         return out;
       }
 
-      function splitClauses(raw) {
-        const parts = raw
-          .split(/\s*(?:;|&&|\bthen\b|\band then\b|\bafter that\b|\bnext\b)\s*/i)
-          .map(s => s.trim())
-          .filter(Boolean);
-        return parts.length ? parts : [raw.trim()];
-      }
-
       function localTranslate(raw, o) {
-        const fullNorm = normalize(raw);
-        if (!fullNorm) throw new Error("Describe the task you want to automate.");
+        const t = normalize(raw);
+        if (!t) throw new Error("Describe the task you want to automate.");
         if (/\brm\s+-\w*r\w*\s+\/|\b(delete|erase|wipe|remove)\s+(everything|all (files|data))\b|\b(format|wipe)\s+(the\s+)?(phone|device|storage|sd ?card)\b|\bdd\s+if=|:\(\)\s*\{/i.test(raw)) {
           throw new Error("That looks destructive, so I won't script it. Name the specific folder or file instead.");
         }
-
-        const clauses = splitClauses(raw);
-        const pkgs = new Set();
-        const pre = [], main = [], last = [], unknown = [], notes = [];
+        const pkgs = new Set(), pre = [], main = [], last = [], unknown = [], notes = [];
         const add = (c, cmd) => main.push([c, cmd]);
+        const has = re => re.test(t);
         const pth = v => v.startsWith("~") ? `"$HOME${v.slice(1)}"` : shellQuote(v);
-        const needStorage = () => {
-          if (!main.some(x => x[1] === "termux-setup-storage")) {
-            add("Request access to shared storage", "termux-setup-storage");
-          }
-        };
+        const needStorage = () => { if (!main.some(x => x[1] === "termux-setup-storage")) add("Request access to shared storage", "termux-setup-storage"); };
+        const inst = has(/\b(install|setup|set up|need|using|with)\b/);
 
-        for (const clause of clauses) {
-          const t = normalize(clause);
-          const has = re => re.test(t);
-          const inst = has(/\b(install|setup|set up|need|using|with)\b/);
+        for (const [w, p] of Object.entries(PKG)) {
+          if ((!AMBIG.has(w) || inst) && new RegExp(`(^| )${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}( |$)`).test(t)) pkgs.add(p);
+        }
+        if (has(/\btermux api\b/)) pkgs.add("termux-api");
+        for (const w of takeAfter(t, /(?<!pip3? )\binstall\b/)) PKG[w] ? pkgs.add(PKG[w]) : unknown.push(w);
 
-          for (const [w, p] of Object.entries(PKG)) {
-            if ((!AMBIG.has(w) || inst) && new RegExp(`(^| )${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}( |$)`).test(t)) {
-              pkgs.add(p);
-            }
-          }
-          if (has(/\btermux api\b/)) pkgs.add("termux-api");
-          for (const w of takeAfter(t, /(?<!pip3? )\binstall\b/)) {
-            if (PKG[w]) pkgs.add(PKG[w]);
-            else if (!unknown.includes(w)) unknown.push(w);
-          }
+        if (has(/\b(update|upgrade|refresh)\b/) && has(/\b(packages?|termux|system|everything|pkg)\b/)) {
+          pre.push(["Refresh package indexes and upgrade installed packages", "pkg update -y && pkg upgrade -y"]);
+        }
+        if (has(/\bstorage\b/) && has(/\b(access|permission|folders?|directory|sdcard|setup|enable|grant)\b/)) needStorage();
+        if (has(/\bwake ?lock\b|\bkeep\b.*\bawake\b|\bprevent\b.*\bsleep\b/)) add("Keep the device awake while scripts run", "termux-wake-lock");
 
-          if (has(/\b(update|upgrade|refresh)\b/) && has(/\b(packages?|termux|system|everything|pkg)\b/)) {
-            if (!pre.some(x => x[1].includes("pkg update"))) {
-              pre.push(["Refresh package indexes and upgrade installed packages", "pkg update -y && pkg upgrade -y"]);
-            }
-          }
-          if (has(/\bstorage\b/) && has(/\b(access|permission|folders?|directory|sdcard|setup|enable|grant)\b/)) needStorage();
-          if (has(/\bwake ?lock\b|\bkeep\b.*\bawake\b|\bprevent\b.*\bsleep\b/)) add("Keep the device awake while scripts run", "termux-wake-lock");
+        const mk = /\b(?:(?:create|make)\s+(?:a\s+|the\s+)?(?:new\s+)?(?:folder|directory|dir)|mkdir)\s+(?:called\s+|named\s+)?((?:~|\.|\/)?[\w.\/-]+)/i.exec(raw);
+        if (mk) add("Create the folder", `mkdir -p ${pth(mk[1])}`);
+        const tc = /\b(?:(?:create|make)\s+(?:a\s+|the\s+)?(?:new\s+)?(?:empty\s+)?file|touch)\s+(?:called\s+|named\s+)?((?:~|\.|\/)?[\w.\/-]+)/i.exec(raw);
+        if (tc) add("Create the file", `touch ${pth(tc[1])}`);
 
-          const mk = /\b(?:(?:create|make)\s+(?:a\s+|the\s+)?(?:new\s+)?(?:folder|directory|dir)|mkdir)\s+(?:called\s+|named\s+)?((?:~|\.|\/)?[\w.\/-]+)/i.exec(clause);
-          if (mk) add("Create the folder", `mkdir -p ${pth(mk[1])}`);
-          const tc = /\b(?:(?:create|make)\s+(?:a\s+|the\s+)?(?:new\s+)?(?:empty\s+)?file|touch)\s+(?:called\s+|named\s+)?((?:~|\.|\/)?[\w.\/-]+)/i.exec(clause);
-          if (tc) add("Create the file", `touch ${pth(tc[1])}`);
+        const url = (raw.match(/(?:https?:\/\/|git@)[^\s,]+/) || [])[0];
+        const short = /\bclone\s+(?:https?:\/\/)?(?:github\.com\/)?([\w.-]+\/[\w.-]+)(?=[\s,]|$)/i.exec(raw);
+        if (short || (url && /\.git$|^git@/.test(url))) {
+          pkgs.add("git");
+          const to = /\b(?:to|into)\s+((?:~|\.|\/)[\w.\/-]+)/i.exec(raw);
+          add("Clone the repository", `git clone ${shellQuote(short ? "https://github.com/" + short[1] : url)}${to ? " " + pth(to[1]) : ""}`);
+        } else if (url && has(/\b(download|fetch|get|save)\b/)) {
+          pkgs.add("curl");
+          const out = /\b(?:as|named|to)\s+((?:~|\.|\/)?[\w.\/-]+\.\w+)/i.exec(raw);
+          add("Download the file", `curl -fL ${out ? "-o " + pth(out[1]) : "-O"} ${shellQuote(url)}`);
+        }
 
-          const urlMatches = clause.match(/(?:https?:\/\/|git@)[^\s,]+/g) || [];
-          const shallow = has(/\b(shallow|depth\s*1|latest only)\b/) ? " --depth 1" : "";
-          const branchMatch = /\bbranch\s+([\w.\/-]+)/i.exec(clause);
-          const branchArg = branchMatch ? ` -b ${shellQuote(branchMatch[1])}` : "";
-          const shortRepo = /\bclone\s+(?:https?:\/\/)?(?:github\.com\/)?([\w.-]+\/[\w.-]+)(?=[\s,]|$)/i.exec(clause);
+        const bk = /\b(?:back ?up|compress|archive|zip|tar)\s+(?:up\s+)?(?:the\s+)?(?:folder\s+|directory\s+)?((?:~|\/)[\w.\/-]+)(?:\s+(?:to|into)\s+((?:~|\/)[\w.\/-]+))?/i.exec(raw);
+        if (bk) {
+          const dest = bk[2] || "~/storage/shared/Backups";
+          if (dest.includes("storage/shared")) needStorage();
+          add("Set source and destination", `SRC=${pth(bk[1])}; DEST=${pth(dest)}`);
+          add("", 'mkdir -p "$DEST"');
+          add("Create a timestamped archive", 'tar -czf "$DEST/$(basename "$SRC")-$(date +%Y%m%d-%H%M%S).tar.gz" -C "$(dirname "$SRC")" "$(basename "$SRC")"');
+        }
 
-          if (shortRepo || urlMatches.some(u => /\.git$|^git@/.test(u))) {
-            pkgs.add("git");
-            const repoUrl = shortRepo ? "https://github.com/" + shortRepo[1] : urlMatches.find(u => /\.git$|^git@/.test(u));
-            const to = /\b(?:to|into)\s+((?:~|\.|\/)[\w.\/-]+)/i.exec(clause);
-            add("Clone the repository", `git clone${shallow}${branchArg} ${shellQuote(repoUrl)}${to ? " " + pth(to[1]) : ""}`);
-          } else if (urlMatches.length && has(/\b(download|fetch|get|save)\b/)) {
-            pkgs.add("curl");
-            urlMatches.forEach((u, idx) => {
-              const out = idx === 0 ? /\b(?:as|named|to)\s+((?:~|\.|\/)?[\w.\/-]+\.\w+)/i.exec(clause) : null;
-              add(urlMatches.length > 1 ? `Download file ${idx + 1}` : "Download the file", `curl -fL ${out ? "-o " + pth(out[1]) : "-O"} ${shellQuote(u)}`);
-            });
-          }
+        if (has(/\b(venv|virtualenv|virtual environment)\b/)) {
+          pkgs.add("python");
+          add("Create and activate a virtual environment", "python -m venv .venv && source .venv/bin/activate");
+        }
+        const pip = takeAfter(t, /\bpip3? install\b/);
+        if (pip.length) { pkgs.add("python"); add("Install Python libraries", `pip install ${pip.join(" ")}`); }
 
-          const bk = /\b(?:back ?up|compress|archive|zip|tar)\s+(?:up\s+)?(?:the\s+)?(?:folder\s+|directory\s+)?((?:~|\/)[\w.\/-]+)(?:\s+(?:to|into)\s+((?:~|\/)[\w.\/-]+))?/i.exec(clause);
-          if (bk) {
-            const dest = bk[2] || "~/storage/shared/Backups";
-            if (dest.includes("storage/shared")) needStorage();
-            add("Set source and destination", `SRC=${pth(bk[1])}; DEST=${pth(dest)}`);
-            add("", 'mkdir -p "$DEST"');
-            add("Create a timestamped archive", 'tar -czf "$DEST/$(basename "$SRC")-$(date +%Y%m%d-%H%M%S).tar.gz" -C "$(dirname "$SRC")" "$(basename "$SRC")"');
-          }
-
-          if (has(/\b(venv|virtualenv|virtual environment)\b/)) {
-            pkgs.add("python");
-            const vdir = /\b(?:in|at|named|called)\s+((?:~|\.|\/)?[\w.\/-]+)/i.exec(clause);
-            const target = vdir ? vdir[1] : ".venv";
-            add("Create and activate a virtual environment", `python -m venv ${pth(target)} && source ${pth(target)}/bin/activate`);
-          }
-          const pip = takeAfter(t, /\bpip3? install\b/);
-          if (pip.length) { pkgs.add("python"); add("Install Python libraries", `pip install ${pip.join(" ")}`); }
-
-          if (has(/\bssh\b/) && has(/\b(start|run|enable|launch|server|daemon|stop|kill|disable)\b/)) {
-            pkgs.add("openssh");
-            if (has(/\b(stop|kill|disable)\b/)) {
-              add("Stop the SSH daemon", "pkill sshd || true");
-            } else {
-              add("Start the SSH daemon (set a password first with: passwd)", "sshd");
-              add("", 'echo "SSH is on port 8022. Connect with: ssh $(whoami)@<device-ip> -p 8022"');
-            }
-          }
-
-          const msg = (clause.match(/["\u201c]([^"\u201d]+)["\u201d]/) || [, "Hello from Termux"])[1];
-          const table = [
-            [/\bbattery\b/, "Show battery status", "termux-battery-status", "termux-api"],
-            [/\b(notification|notify)\b/, "Show a notification", `termux-notification --title Termux --content ${shellQuote(msg)}`, "termux-api"],
-            [/\bclipboard\b/, "Print the clipboard", "termux-clipboard-get", "termux-api"],
-            [/\b(vibrate|vibration)\b/, "Vibrate briefly", "termux-vibrate -d 500", "termux-api"],
-            [/\b(speak|tts|text to speech|read aloud)\b/, "Speak a message", `termux-tts-speak ${shellQuote(msg)}`, "termux-api"],
-            [/\b(location|gps)\b/, "Get the device location", "termux-location", "termux-api"],
-            [/\b(take|snap)\s+(a\s+)?(photo|picture)\b/, "Take a photo", 'termux-camera-photo "$HOME/photo.jpg"', "termux-api"],
-            [/\bwi-?fi (info|status)\b/, "Show Wi-Fi connection info", "termux-wifi-connectioninfo", "termux-api"],
-            [/\b(disk|storage) (space|usage)\b/, "Show free disk space", 'df -h "$HOME"'],
-            [/\b(memory|ram) (usage|info)\b|\bfree memory\b/, "Show memory usage", "free -h"],
-            [/\b(ip address|my ip|local ip)\b/, "Show network addresses", "ifconfig", "net-tools"],
-            [/\b(system|device) info\b|\bneofetch\b/, "Show system information", "neofetch", "neofetch"]
-          ];
-          for (const [re, c, cmd, pk] of table) {
-            if (re.test(t)) { add(c, cmd); if (pk) pkgs.add(pk); }
-          }
-
-          if (has(/\b(web|http|file) ?server\b|\bserve\b/)) {
-            const port = Math.min(65535, Math.max(1, +((t.match(/\b(?:port|on|at)\s+(\d{2,5})\b/) || [, 8080])[1])));
-            const share = has(/\b(lan|network|wifi|wi-fi|share|sharing|public|other devices)\b/);
-            const dir = /\b(?:serve|from|in|folder|directory)\s+((?:~|\/)[\w.\/-]*)/i.exec(clause);
-            pkgs.add("python");
-            if (dir) add("Move into the folder to serve", `cd ${pth(dir[1])} || exit 1`);
-            last.push([
-              share ? "Serve over your network (anyone on your Wi-Fi can open it)" : "Serve the current directory (this device only)",
-              `python -m http.server ${port} --bind ${share ? "0.0.0.0" : "127.0.0.1"}`
-            ]);
-            notes.push(`Server URL: http://${share ? "<device-ip>" : "127.0.0.1"}:${port}. Press Ctrl+C to stop it.`);
+        if (has(/\bssh\b/) && has(/\b(start|run|enable|launch|server|daemon|stop|kill|disable)\b/)) {
+          pkgs.add("openssh");
+          if (has(/\b(stop|kill|disable)\b/)) add("Stop the SSH daemon", "pkill sshd");
+          else {
+            add("Start the SSH daemon (set a password first with: passwd)", "sshd");
+            add("", 'echo "SSH is on port 8022. Connect with: ssh $(whoami)@<device-ip> -p 8022"');
           }
         }
 
-        if (pkgs.has("termux-api")) {
-          notes.push("Termux:API commands require the Termux:API app installed from the same source as Termux (F-Droid or GitHub).");
+        const msg = (raw.match(/["\u201c]([^"\u201d]+)["\u201d]/) || [, "Hello from Termux"])[1];
+        const table = [
+          [/\bbattery\b/, "Show battery status", "termux-battery-status", "termux-api"],
+          [/\b(notification|notify)\b/, "Show a notification", `termux-notification --title Termux --content ${shellQuote(msg)}`, "termux-api"],
+          [/\bclipboard\b/, "Print the clipboard", "termux-clipboard-get", "termux-api"],
+          [/\b(vibrate|vibration)\b/, "Vibrate briefly", "termux-vibrate -d 500", "termux-api"],
+          [/\b(speak|tts|text to speech|read aloud)\b/, "Speak a message", `termux-tts-speak ${shellQuote(msg)}`, "termux-api"],
+          [/\b(location|gps)\b/, "Get the device location", "termux-location", "termux-api"],
+          [/\b(take|snap)\s+(a\s+)?(photo|picture)\b/, "Take a photo", 'termux-camera-photo "$HOME/photo.jpg"', "termux-api"],
+          [/\bwi-?fi (info|status)\b/, "Show Wi-Fi connection info", "termux-wifi-connectioninfo", "termux-api"],
+          [/\b(disk|storage) (space|usage)\b/, "Show free disk space", 'df -h "$HOME"'],
+          [/\b(memory|ram) (usage|info)\b|\bfree memory\b/, "Show memory usage", "free -h"],
+          [/\b(ip address|my ip|local ip)\b/, "Show network addresses", "ifconfig", "net-tools"],
+          [/\b(system|device) info\b|\bneofetch\b/, "Show system information", "neofetch", "neofetch"]
+        ];
+        for (const [re, c, cmd, pk] of table) if (re.test(t)) { add(c, cmd); if (pk) pkgs.add(pk); }
+        if (pkgs.has("termux-api")) notes.push("Termux:API commands also need the Termux:API app installed from the same source as Termux (F-Droid or GitHub).");
+
+        if (has(/\b(web|http|file) ?server\b|\bserve\b/)) {
+          const port = Math.min(65535, Math.max(1, +((t.match(/\b(?:port|on|at)\s+(\d{2,5})\b/) || [, 8080])[1])));
+          const share = has(/\b(lan|network|wifi|wi-fi|share|sharing|public|other devices)\b/);
+          const dir = /\b(?:serve|from|in|folder|directory)\s+((?:~|\/)[\w.\/-]*)/i.exec(raw);
+          pkgs.add("python");
+          if (dir) add("Move into the folder to serve", `cd ${pth(dir[1])}`);
+          last.push([share ? "Serve over your network (anyone on your Wi-Fi can open it)" : "Serve the current directory (this device only)", `python -m http.server ${port} --bind ${share ? "0.0.0.0" : "127.0.0.1"}`]);
+          notes.push(`Server URL: http://${share ? "<device-ip>" : "127.0.0.1"}:${port}. Press Ctrl+C to stop it.`);
         }
 
         const L = ["#!/data/data/com.termux/files/usr/bin/bash", "set -e", ""];
         if (o.safety) L.push('command -v pkg >/dev/null 2>&1 || { echo "This script must run in Termux."; exit 1; }');
-        const emit = (c, cmd) => { if (o.comments && c) L.push("", "# " + c); L.push(cmd); };
-        pre.forEach(x => emit(...x));
-        if (pkgs.size) emit("Install required Termux packages", `pkg install -y ${[...pkgs].join(" ")}`);
-        unknown.forEach(u => emit(`"${u}" isn't in my package list, so try it and report if missing`, `pkg install -y ${u} || echo "Package ${u} not found. Try: pkg search ${u}"`));
-        [...main, ...last].forEach(x => emit(...x));
-
+        const out = (c, cmd) => { if (o.comments && c) L.push("", "# " + c); L.push(cmd); };
+        pre.forEach(x => out(...x));
+        if (pkgs.size) out("Install required Termux packages", `pkg install -y ${[...pkgs].join(" ")}`);
+        unknown.forEach(u => out(`"${u}" isn't in my package list, so try it and report if missing`, `pkg install -y ${u} || echo "Package ${u} not found. Try: pkg search ${u}"`));
+        [...main, ...last].forEach(x => out(...x));
         if (L.length <= 4 && !pkgs.size) {
           L.push("", "# I couldn't map that to a known task offline.", "# Try: install python and git / back up ~/projects / show battery status", "# Or turn on AI mode for open-ended requests.");
           notes.push("No offline rule matched. AI mode can handle open-ended requests.");
         }
-        return { script: L.join("\n") + "\n", packages: [...pkgs], note: [...new Set(notes)].join(" "), source: "offline" };
+        return { script: L.join("\n") + "\n", packages: [...pkgs], note: notes.join(" ") };
       }
-
-      function extractJsonObject(raw) {
-        let text = String(raw || "").trim();
-        const fence = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
-        if (fence) text = fence[1].trim();
-        const start = text.indexOf("{");
-        if (start === -1) throw new Error("No JSON object found in AI response");
-        let depth = 0, inStr = false, esc = false;
-        for (let i = start; i < text.length; i++) {
-          const ch = text[i];
-          if (inStr) {
-            if (esc) esc = false;
-            else if (ch === "\\") esc = true;
-            else if (ch === '"') inStr = false;
-          } else {
-            if (ch === '"') inStr = true;
-            else if (ch === "{") depth++;
-            else if (ch === "}") {
-              depth--;
-              if (depth === 0) return JSON.parse(text.slice(start, i + 1));
-            }
-          }
-        }
-        throw new Error("Incomplete JSON object in AI response");
-      }
-
-      function lintScript(script) {
-        const issues = [];
-        if (!script.startsWith("#!")) issues.push("Missing shebang (#!/data/data/com.termux/files/usr/bin/bash).");
-        if (/storage\/shared/.test(script) && !/termux-setup-storage/.test(script)) {
-          issues.push("Uses ~/storage/shared without calling termux-setup-storage first.");
-        }
-        if (/\bsshd\b/.test(script) && !/passwd/.test(script)) {
-          issues.push("Starts sshd — remember to run 'passwd' once before connecting.");
-        }
-        if (/\bsudo\b|\bapt(-get)?\s+install\b/.test(script)) {
-          issues.push("Contains 'sudo' or 'apt' — Termux normally uses 'pkg' without root.");
-        }
-        if (/\bchmod\s+(-R\s+)?777\b/.test(script)) {
-          issues.push("Uses 'chmod 777' — consider stricter permissions.");
-        }
-        if (/^\s*cd\s+[^|\n&;]+$/m.test(script)) {
-          issues.push("Found 'cd' without '|| exit 1' fallback.");
-        }
-        if (/\bnohup\b|&\s*$/m.test(script) && !/termux-wake-lock/.test(script)) {
-          issues.push("Runs a background task without termux-wake-lock (Android may sleep it).");
-        }
-        return issues;
-      }
-
-      function loadSettings() {
-        try {
-          const s = JSON.parse(localStorage.getItem(STORE_SETTINGS) || "{}");
-          if (s.provider && PROVIDER_DEFAULTS[s.provider]) aiProvider.value = s.provider;
-          aiModel.value = s.model || PROVIDER_DEFAULTS[aiProvider.value].model;
-          aiEndpoint.value = s.endpoint || PROVIDER_DEFAULTS[aiProvider.value].endpoint;
-        } catch {
-          aiModel.value = PROVIDER_DEFAULTS[aiProvider.value].model;
-          aiEndpoint.value = PROVIDER_DEFAULTS[aiProvider.value].endpoint;
-        }
-        syncProviderUI();
-      }
-
-      function saveSettings() {
-        try {
-          localStorage.setItem(STORE_SETTINGS, JSON.stringify({
-            provider: aiProvider.value,
-            model: aiModel.value.trim(),
-            endpoint: aiEndpoint.value.trim()
-          }));
-        } catch {}
-      }
-
-      function loadKeyForProvider(provider) {
-        try {
-          const keys = JSON.parse(localStorage.getItem(STORE_KEYS) || "{}");
-          const saved = keys[provider] || "";
-          keyInput.value = saved;
-          rememberKey.checked = Boolean(saved);
-        } catch {
-          keyInput.value = "";
-          rememberKey.checked = false;
-        }
-      }
-
-      function saveKeyForProvider(provider, key, remember) {
-        try {
-          const keys = JSON.parse(localStorage.getItem(STORE_KEYS) || "{}");
-          if (remember && key) keys[provider] = key;
-          else delete keys[provider];
-          localStorage.setItem(STORE_KEYS, JSON.stringify(keys));
-        } catch {}
-      }
-
-      function syncProviderUI() {
-        const p = aiProvider.value;
-        const cfg = PROVIDER_DEFAULTS[p];
-        endpointWrap.hidden = !cfg.needsEndpoint;
-        keyInput.placeholder = cfg.placeholder;
-        keyNote.textContent = cfg.needsKey ? "(required)" : "(optional for local Ollama)";
-        if (!aiModel.value.trim()) aiModel.value = cfg.model;
-        if (cfg.needsEndpoint && !aiEndpoint.value.trim()) aiEndpoint.value = cfg.endpoint;
-        loadKeyForProvider(p);
-      }
-
-      aiProvider.addEventListener("change", () => {
-        const cfg = PROVIDER_DEFAULTS[aiProvider.value];
-        aiModel.value = cfg.model;
-        aiEndpoint.value = cfg.endpoint;
-        syncProviderUI();
-        saveSettings();
-      });
-      aiModel.addEventListener("change", saveSettings);
-      aiEndpoint.addEventListener("change", saveSettings);
-      forgetKeyBtn.addEventListener("click", () => {
-        keyInput.value = "";
-        rememberKey.checked = false;
-        saveKeyForProvider(aiProvider.value, "", false);
-      });
-
-      function buildSystemPrompt(o) {
-        return `You write Termux (Android, no root) bash scripts from plain-language requests. Start with #!/data/data/com.termux/files/usr/bin/bash and set -e. Use pkg (never apt or sudo), paths under $HOME, and ~/storage/shared only after termux-setup-storage. Make scripts idempotent, quote variables, use 'cd ... || exit 1', and ask for confirmation before anything destructive. Termux:API commands need the termux-api package and the Termux:API app. ${o.comments ? "Add short comments." : "Add no comments."} ${o.safety ? "Check the script is running inside Termux." : ""} Refuse requests meant to harm devices, data or people. Reply with ONLY valid JSON: {"script": string, "packages": string[], "explanation": string, "warnings": string[]}. Keep explanation to two sentences.`;
-      }
-
-      async function aiTranslate(text, o, previous) {
-        const provider = aiProvider.value;
-        const cfg = PROVIDER_DEFAULTS[provider];
-        const model = aiModel.value.trim() || cfg.model;
-        const key = keyInput.value.trim();
-        const endpoint = aiEndpoint.value.trim() || cfg.endpoint;
-
-        if (cfg.needsKey && !key) throw new Error(`Paste your ${provider} API key first`);
-        saveSettings();
-        saveKeyForProvider(provider, key, rememberKey.checked);
-
-        const system = buildSystemPrompt(o);
-        const userMsg = previous ? `Current script:\n${previous}\n\nRevise it as follows: ${text}` : text;
-        const messages = [...chatHistory.slice(-6), { role: "user", content: userMsg }];
-
-        const ctl = new AbortController();
-        const timer = setTimeout(() => ctl.abort(), 60000);
-        try {
-          let rawText = "";
-
-          if (provider === "anthropic") {
-            const res = await fetch("https://api.anthropic.com/v1/messages", {
-              method: "POST",
-              signal: ctl.signal,
-              headers: {
-                "content-type": "application/json",
-                "x-api-key": key,
-                "anthropic-version": "2023-06-01",
-                "anthropic-dangerous-direct-browser-access": "true"
-              },
-              body: JSON.stringify({ model, max_tokens: 2048, system, messages })
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error?.message || `Anthropic error ${res.status}`);
-            rawText = (data.content || []).filter(b => b.type === "text").map(b => b.text).join("");
-          } else if (provider === "openai") {
-            const headers = { "content-type": "application/json" };
-            if (key) headers.Authorization = `Bearer ${key}`;
-            const res = await fetch(endpoint, {
-              method: "POST",
-              signal: ctl.signal,
-              headers,
-              body: JSON.stringify({
-                model,
-                messages: [{ role: "system", content: system }, ...messages],
-                temperature: 0.2
-              })
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error?.message || `Endpoint error ${res.status}`);
-            rawText = data.choices?.[0]?.message?.content || "";
-          } else if (provider === "gemini") {
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
-            const contents = messages.map(m => ({
-              role: m.role === "assistant" ? "model" : "user",
-              parts: [{ text: m.content }]
-            }));
-            const res = await fetch(url, {
-              method: "POST",
-              signal: ctl.signal,
-              headers: { "content-type": "application/json" },
-              body: JSON.stringify({
-                system_instruction: { parts: [{ text: system }] },
-                contents,
-                generationConfig: { responseMimeType: "application/json" }
-              })
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error?.message || `Gemini error ${res.status}`);
-            rawText = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("");
-          }
-
-          const json = extractJsonObject(rawText);
-          if (typeof json.script !== "string" || !json.script.trim()) {
-            throw new Error("AI reply did not contain a valid script");
-          }
-          const cleanScript = json.script.startsWith("#!")
-            ? json.script.trimEnd() + "\n"
-            : "#!/data/data/com.termux/files/usr/bin/bash\n" + json.script.trimEnd() + "\n";
-
-          chatHistory.push({ role: "user", content: userMsg });
-          chatHistory.push({ role: "assistant", content: JSON.stringify(json) });
-          updateHistoryUI();
-
-          return {
-            script: cleanScript,
-            packages: Array.isArray(json.packages) ? json.packages.map(String) : [],
-            note: [json.explanation, ...(Array.isArray(json.warnings) ? json.warnings.map(w => "Warning: " + w) : [])].filter(Boolean).join(" "),
-            source: "ai"
-          };
-        } finally {
-          clearTimeout(timer);
-        }
-      }
-
-      function updateHistoryUI() {
-        const turns = Math.floor(chatHistory.length / 2);
-        historyInfo.hidden = !(useAI.checked && turns > 0);
-        historyLabel.textContent = `${turns} refinement ${turns === 1 ? "turn" : "turns"} in context`;
-      }
-
-      resetHistoryBtn.addEventListener("click", () => {
-        chatHistory = [];
-        updateHistoryUI();
-      });
 
       function showPackages(packages) {
         packageList.replaceChildren();
-        if (!packages.length) { packageBar.classList.remove("visible"); return; }
+        if (!packages.length) {
+          packageBar.classList.remove("visible");
+          return;
+        }
         packages.forEach(name => {
           const pill = document.createElement("span");
           pill.className = "pkg-pill";
@@ -1047,57 +621,74 @@
         packageBar.classList.add("visible");
       }
 
-      function showLint(script) {
-        const issues = lintScript(script);
-        lintList.replaceChildren();
-        if (!issues.length) { lintBar.classList.remove("visible"); return; }
-        issues.forEach(msg => {
-          const li = document.createElement("li");
-          li.textContent = msg;
-          lintList.appendChild(li);
-        });
-        lintBar.classList.add("visible");
-      }
-
-      function setBadge(source) {
-        sourceBadge.hidden = false;
-        sourceBadge.className = "badge " + source;
-        statusDot.className = "status-dot " + (source === "offline" ? "" : source);
-        if (source === "ai") {
-          sourceBadge.textContent = "AI: " + aiProvider.value;
-          statusText.textContent = "AI result (" + aiProvider.value + ")";
-        } else if (source === "fallback") {
-          sourceBadge.textContent = "Offline fallback";
-          statusText.textContent = "AI failed — showing offline fallback";
-        } else {
-          sourceBadge.textContent = "Offline";
-          statusText.textContent = "Offline engine ready";
-        }
-      }
-
       function toOneLine(script) {
         const cmds = script.split("\n").filter(l => l.trim() && !l.startsWith("#") && l !== "set -e");
         return cmds.some(l => BLOCK.test(l)) ? "" : cmds.join(" && ");
       }
 
-      function updateRefine() {
-        refineBtn.hidden = !(useAI.checked && generatedScript);
-        updateHistoryUI();
+      const KEY_NAME = "termux-translator-key";
+      const useAI = document.getElementById("use-ai");
+      const aiBox = document.getElementById("ai-box");
+      const keyInput = document.getElementById("api-key");
+      const rememberKey = document.getElementById("remember-key");
+      const refineBtn = document.getElementById("refine");
+      const translateBtn = document.getElementById("translate");
+      let busy = false;
+
+      try {
+        const saved = localStorage.getItem(KEY_NAME);
+        if (saved) { keyInput.value = saved; rememberKey.checked = true; }
+      } catch {}
+
+      function updateRefine() { refineBtn.hidden = !(useAI.checked && generatedScript); }
+
+      async function aiTranslate(text, o, previous) {
+        const key = keyInput.value.trim();
+        if (!key) throw new Error("Paste your Anthropic API key under AI mode first");
+        try { rememberKey.checked ? localStorage.setItem(KEY_NAME, key) : localStorage.removeItem(KEY_NAME); } catch {}
+        const system = `You write Termux (Android, no root) bash scripts from plain-language requests. Start with #!/data/data/com.termux/files/usr/bin/bash and set -e. Use pkg (never apt or sudo), paths under $HOME, and ~/storage/shared only after termux-setup-storage. Make scripts idempotent, quote variables, and ask for confirmation before anything destructive. Termux:API commands need the termux-api package and the Termux:API app. ${o.comments ? "Add short comments." : "Add no comments."} ${o.safety ? "Check the script is running inside Termux." : ""} Refuse requests meant to harm devices, data or people. Reply with ONLY JSON: {"script": string, "packages": string[], "explanation": string, "warnings": string[]}. Keep explanation to two sentences. If the task can't be done in Termux, say so there and give the closest safe script.`;
+        const ctl = new AbortController();
+        const timer = setTimeout(() => ctl.abort(), 60000);
+        try {
+          const res = await fetch("https://api.anthropic.com/v1/messages", {
+            method: "POST",
+            signal: ctl.signal,
+            headers: {
+              "content-type": "application/json",
+              "x-api-key": key,
+              "anthropic-version": "2023-06-01",
+              "anthropic-dangerous-direct-browser-access": "true"
+            },
+            body: JSON.stringify({
+              model: "claude-sonnet-5-5",
+              max_tokens: 2000,
+              system,
+              messages: [{ role: "user", content: previous ? `Current script:\n${previous}\n\nRevise it as follows: ${text}` : text }]
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error?.message || `API error ${res.status}`);
+          const raw = data.content.filter(b => b.type === "text").map(b => b.text).join("");
+          const json = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1));
+          if (typeof json.script !== "string" || !json.script.startsWith("#!")) throw new Error("the reply wasn't a valid script");
+          return {
+            script: json.script.trimEnd() + "\n",
+            packages: (json.packages || []).map(String),
+            note: [json.explanation, ...(json.warnings || []).map(w => "Warning: " + w)].filter(Boolean).join(" ")
+          };
+        } finally {
+          clearTimeout(timer);
+        }
       }
 
       async function render(text, refine = false) {
         if (busy) return;
         busy = true;
-        lastRequestText = text;
-        lastRefineFlag = refine;
         errorBanner.classList.remove("visible");
-        errorText.textContent = "";
-        retryAiBtn.hidden = true;
+        errorBanner.textContent = "";
         const o = { comments: commentsInput.checked, safety: safetyInput.checked };
         const label = translateBtn.textContent;
         let warn = "";
-        let fellBack = false;
-
         try {
           let result;
           if (useAI.checked && text.trim()) {
@@ -1106,42 +697,31 @@
             try {
               result = await aiTranslate(text, o, refine ? generatedScript : "");
             } catch (e) {
-              fellBack = true;
-              warn = `AI failed (${e.name === "AbortError" ? "timed out" : e.message}). Showing offline fallback.`;
+              warn = `AI mode failed (${e.name === "AbortError" ? "timed out" : e.message}). Showing the offline result instead.`;
               result = localTranslate(text, o);
-              result.source = "fallback";
             }
           } else {
             result = localTranslate(text, o);
           }
-
           generatedScript = result.script;
           output.textContent = generatedScript;
           lineCount.textContent = `${generatedScript.split("\n").length - 1} lines`;
           oneLiner.value = toOneLine(generatedScript);
           showPackages(result.packages);
-          showLint(generatedScript);
-          setBadge(result.source);
           explanation.textContent = (result.note ? result.note + " " : "") + "Review the script before running it.";
           explanation.classList.add("visible");
-          copyButton.disabled = downloadButton.disabled = saveRecipeButton.disabled = false;
+          copyButton.disabled = downloadButton.disabled = false;
           copyOneButton.disabled = !oneLiner.value;
-          if (warn) {
-            errorText.textContent = warn;
-            retryAiBtn.hidden = !fellBack;
-            errorBanner.classList.add("visible");
-          }
+          if (warn) { errorBanner.textContent = warn; errorBanner.classList.add("visible"); }
         } catch (error) {
           generatedScript = "";
           output.textContent = "# Your generated script will appear here.";
           lineCount.textContent = "0 lines";
-          sourceBadge.hidden = true;
           oneLiner.value = "";
           showPackages([]);
-          lintBar.classList.remove("visible");
           explanation.classList.remove("visible");
-          copyButton.disabled = downloadButton.disabled = saveRecipeButton.disabled = copyOneButton.disabled = true;
-          errorText.textContent = error.message;
+          copyButton.disabled = downloadButton.disabled = copyOneButton.disabled = true;
+          errorBanner.textContent = error.message;
           errorBanner.classList.add("visible");
         } finally {
           translateBtn.textContent = label;
@@ -1151,14 +731,7 @@
         }
       }
 
-      retryAiBtn.addEventListener("click", () => {
-        if (lastRequestText) render(lastRequestText, lastRefineFlag);
-      });
-
-      useAI.addEventListener("change", () => {
-        aiBox.hidden = !useAI.checked;
-        updateRefine();
-      });
+      useAI.addEventListener("change", () => { aiBox.hidden = !useAI.checked; updateRefine(); });
       refineBtn.addEventListener("click", () => render(requestInput.value, true));
 
       async function copyText(text, button) {
@@ -1187,20 +760,19 @@
         requestInput.value = "";
         requestInput.focus();
         generatedScript = "";
-        chatHistory = [];
         output.textContent = "# Your generated script will appear here.";
         lineCount.textContent = "0 lines";
-        sourceBadge.hidden = true;
         oneLiner.value = "";
         showPackages([]);
-        lintBar.classList.remove("visible");
         explanation.classList.remove("visible");
         errorBanner.classList.remove("visible");
-        errorText.textContent = "";
-        retryAiBtn.hidden = true;
-        copyButton.disabled = downloadButton.disabled = saveRecipeButton.disabled = copyOneButton.disabled = true;
-        updateRefine();
+        errorBanner.textContent = "";
+        copyButton.disabled = true;
+        downloadButton.disabled = true;
+        copyOneButton.disabled = true;
       });
+
+      document.getElementById("clear").addEventListener("click", updateRefine);
 
       document.querySelectorAll("[data-example]").forEach(button => {
         button.addEventListener("click", () => {
@@ -1230,89 +802,6 @@
         link.click();
         URL.revokeObjectURL(url);
       });
-
-      // Saved recipes
-      function loadRecipes() {
-        try { return JSON.parse(localStorage.getItem(STORE_RECIPES) || "[]"); }
-        catch { return []; }
-      }
-      function saveRecipes(list) {
-        try { localStorage.setItem(STORE_RECIPES, JSON.stringify(list)); } catch {}
-      }
-      function renderRecipes() {
-        const list = loadRecipes();
-        recipeCount.textContent = `${list.length} saved`;
-        recipesList.replaceChildren();
-        if (!list.length) {
-          const p = document.createElement("p");
-          p.className = "hint";
-          p.textContent = "Save any generated script to re-open or refine it later.";
-          recipesList.appendChild(p);
-          return;
-        }
-        list.forEach((rec, idx) => {
-          const item = document.createElement("div");
-          item.className = "recipe-item";
-          const meta = document.createElement("div");
-          meta.className = "recipe-meta";
-          const name = document.createElement("div");
-          name.className = "recipe-name";
-          name.textContent = rec.title;
-          const sub = document.createElement("div");
-          sub.className = "recipe-sub";
-          sub.textContent = `${rec.script.split("\n").length - 1} lines • ${rec.savedAt}`;
-          meta.append(name, sub);
-
-          const btns = document.createElement("div");
-          btns.className = "recipe-btns";
-          const loadBtn = document.createElement("button");
-          loadBtn.className = "small";
-          loadBtn.textContent = "Load";
-          loadBtn.addEventListener("click", () => {
-            requestInput.value = rec.prompt || "";
-            generatedScript = rec.script;
-            output.textContent = generatedScript;
-            lineCount.textContent = `${generatedScript.split("\n").length - 1} lines`;
-            oneLiner.value = toOneLine(generatedScript);
-            showPackages(rec.packages || []);
-            showLint(generatedScript);
-            setBadge(rec.source || "offline");
-            copyButton.disabled = downloadButton.disabled = saveRecipeButton.disabled = false;
-            copyOneButton.disabled = !oneLiner.value;
-            updateRefine();
-          });
-          const delBtn = document.createElement("button");
-          delBtn.className = "small danger-btn";
-          delBtn.textContent = "Delete";
-          delBtn.addEventListener("click", () => {
-            const next = loadRecipes().filter((_, i) => i !== idx);
-            saveRecipes(next);
-            renderRecipes();
-          });
-          btns.append(loadBtn, delBtn);
-          item.append(meta, btns);
-          recipesList.appendChild(item);
-        });
-      }
-
-      saveRecipeButton.addEventListener("click", () => {
-        if (!generatedScript) return;
-        const promptText = requestInput.value.trim() || "Saved Termux script";
-        const list = loadRecipes();
-        list.unshift({
-          title: promptText.slice(0, 60),
-          prompt: promptText,
-          script: generatedScript,
-          packages: [...packageList.querySelectorAll(".pkg-pill")].map(el => el.textContent),
-          source: sourceBadge.classList.contains("ai") ? "ai" : "offline",
-          savedAt: new Date().toLocaleDateString()
-        });
-        saveRecipes(list.slice(0, 20));
-        renderRecipes();
-      });
-
-      loadSettings();
-      renderRecipes();
     </script>
-  </body>
+            </body>
 </html>
